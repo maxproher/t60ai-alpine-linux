@@ -35,7 +35,7 @@
 1. Download the required `.img` files from the [Releases](../../releases) page and place them into your `platform-tools` folder.
 2. Reboot the device into bootloader mode:
    ```bash
-   adb reboot bootloader
+   adb reboot bootloader```
 
 D:\~\platform-tools\fastboot flash env_a D:\~\alpine_env_installer.img
 
