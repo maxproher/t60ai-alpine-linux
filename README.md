@@ -37,17 +37,19 @@
    ```bash
    adb reboot bootloader```
 
-D:\~\platform-tools\fastboot flash env_a D:\~\alpine_env_installer.img
+.\platform-tools\fastboot flash env_a .\alpine_env_installer.img
 
-D:\~\platform-tools\fastboot flash boot_a D:\~\boot_6.6.98.img
+.\platform-tools\fastboot flash boot_a .\boot_6.6.98.img
 
-D:\~\platform-tools\fastboot flash vendor_boot_a D:\~\alpine_vendor_boot_installer.img
+.\platform-tools\fastboot flash vendor_boot_a .\alpine_vendor_boot_installer.img
 
-D:\~\platform-tools\fastboot flash init_boot_a D:\~\rescue\rescue_init_boot.img
+.\platform-tools\fastboot flash init_boot_a .\rescue\rescue_init_boot.img
 
-D:\~\platform-tools\fastboot flash empty D:\~\rescue\drivers_blob.img
+.\platform-tools\fastboot flash empty .\rescue\drivers_blob.img
 
-D:\~\platform-tools\fastboot reboot
+.\platform-tools\fastboot reboot
+
+alpine_super_ext4.img in progress
 
 ## Credits
 Скрипты автоматизации и структура репозитория подготовлены при содействии ИИ-ассистента Google.
