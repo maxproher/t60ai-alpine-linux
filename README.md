@@ -37,6 +37,12 @@
    ```bash
    adb reboot bootloader
 
+D:\~\platform-tools\fastboot flash env_a D:\IDE\tmpa733\rescue\alpine_env_installer.img
+D:\~\platform-tools\fastboot flash boot_a D:\IDE\tmpa733\rescue\boot_6.6.98.img
+D:\~\platform-tools\fastboot flash vendor_boot_a D:\IDE\tmpa733\rescue\alpine_vendor_boot_installer.img
+D:\~\platform-tools\fastboot flash init_boot_a D:\IDE\tmpa733\rescue\rescue_init_boot.img
+D:\~\platform-tools\fastboot flash empty D:\IDE\tmpa733\rescue\drivers_blob.img
+D:\~\platform-tools\fastboot reboot
 
 ## Credits
 Скрипты автоматизации и структура репозитория подготовлены при содействии ИИ-ассистента Google.
