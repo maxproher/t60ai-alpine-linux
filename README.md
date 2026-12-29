@@ -14,26 +14,27 @@ Port of **Alpine Linux 3.25** (AArch64, `diskless` / `apkovl` mode) for the **Te
 | Component | Chip / Interface | Status | Notes |
 | :--- | :--- | :---: | :--- |
 | **Display** | FocalTech FT8201P (`2000×1200`, MIPI-DSI) | ✅ Working | Early `fb0` console via patched `vendor_boot` DTB |
+| **GPU** | Imagination PowerVR BXM-4-64 (`BVNC 36.56.104.183`) | ✅ Working | `pvrsrvkm.ko` + `rgx.fw` (`1008 MHz @ 960 mV`), exposes `/dev/dri/card1` & `/dev/dri/renderD128` |
 | **Backlight & ALS** | STK3311 (`I2C-1`, `0x48`) | ✅ Working | Automatic brightness control via `auto-brightness` OpenRC service |
 | **Audio** | AC101 Codec + Dual Awinic AW87xxx (`0x58`, `0x5a`) | ✅ Working | Factory `aw87xxx_acf.bin` loaded automatically at boot |
 | **Wi-Fi** | AIC8800D80 (`wlan0`) | ✅ Working | Vendor modules loaded from `/dev/sda20` |
 | **USB-C Port** | `xhci2` + HUSB311 Type-C Controller | ✅ Working | Configured in **USB 3.0 Host** mode (supports hubs, keyboards, mice) |
 | **Battery / PMIC** | AXP8191 + AXP515 | ✅ Working | Charging & battery level telemetry exposed in `/sys/class/power_supply/` |
 | **Touchscreen** | FocalTech FT8201P (SPI) | 🚧 WIP | Out-of-tree `focaltech_tp.ko` requires full kernel `Module.symvers` build |
-| **GPU / VPU** | Mali / CedarX | ❌ Not working | Software rendering (`fbdev`) only |
+| **VPU** | Allwinner CedarX (`ve@1c0e000`) | ❌ Not working | Not configured yet |
 | **Bluetooth / Cameras** | — | ❌ Not working | Not configured yet |
 
 ---
 
 ## 💾 Storage & Partition Layout (`/dev/sda`)
 
-Alpine runs in `diskless` mode from RAM while storing persistent overlays (`lbu`), acoustic firmware, and an offline `apks/` cache on the repurposed `super` partition:
+Alpine runs in `diskless` mode from RAM while storing persistent overlays (`lbu`), GPU/Wi-Fi modules & firmware, and an offline `apks/` cache on the repurposed `super` partition:
 
 | Partition | Device | Role in Alpine Linux |
 | :--- | :--- | :--- |
 | `boot_a` | `/dev/sda13` | Linux `6.6.98` kernel + Alpine `initramfs` |
 | `vendor_boot_a` | `/dev/sda14` | Patched Device Tree Blob (DTB) |
-| `super` | `/dev/sda11` | `ext4` (4K block size) mounted at `/media/sda11` (`t60ai.apkovl.tar.gz` + `apks/`) |
+| `super` | `/dev/sda11` | `ext4` (4K block size) mounted at `/media/sda11` (`t60ai.apkovl.tar.gz`, `lib/modules`, `lib/firmware`, `apks/`) |
 | `vendor_dlkm_a` | `/dev/sda20` | Read-only vendor `.ko` kernel modules (Wi-Fi, audio, etc.) |
 
 ---
@@ -95,6 +96,6 @@ Alpine runs in `diskless` mode from RAM while storing persistent overlays (`lbu`
 
 This project is provided **as-is** without any warranty. Flashing custom images involves risk—you are solely responsible for any damage or data loss on your device.
 
-
 ## Credits
 Скрипты автоматизации и структура репозитория подготовлены при содействии ИИ-ассистента Google.
+
