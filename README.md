@@ -98,4 +98,3 @@ This project is provided **as-is** without any warranty. Flashing custom images 
 
 ## Credits
 Скрипты автоматизации и структура репозитория подготовлены при содействии ИИ-ассистента Google.
-
