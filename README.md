@@ -14,6 +14,7 @@ Port of **Alpine Linux 3.25** (AArch64, `diskless` / `apkovl` mode) for the **Te
 | Component | Chip / Interface | Status | Notes |
 | :--- | :--- | :---: | :--- |
 | **Display** | FocalTech FT8201P (`2000×1200`, MIPI-DSI) | ✅ Working | Early `fb0` console via patched `vendor_boot` DTB |
+| **Touchscreen** | FocalTech FT8201P (SPI1, `spi1.0`) | ✅ Working | Out-of-tree `focaltech_tp.ko` (`BUS_VER_V2`), auto-loads `focaltech_ts_fw_ID2039.bin` (`fw v0xb8`) to PRAM at boot, exposes `/dev/input/event2` |
 | **GPU** | Imagination PowerVR BXM-4-64 (`BVNC 36.56.104.183`) | ✅ Working | `pvrsrvkm.ko` + `rgx.fw` (`1008 MHz @ 960 mV`), exposes `/dev/dri/card1` & `/dev/dri/renderD128` |
 | **VPU** | Allwinner CedarX (`ve@1c0e000`, `ve2@1c10000`) | ✅ Working | `sunxi-ve.ko` loaded, exposes `/dev/cedar_dev` (requires `glibc` / `libcedarc` user-space) |
 | **2D & Deinterlace** | Allwinner G2D (`5440000.g2d`) & DI | ✅ Working | `g2d_sunxi.ko` & `deinterlace.ko` loaded, expose `/dev/g2d` & `/dev/deinterlace` |
@@ -24,16 +25,14 @@ Port of **Alpine Linux 3.25** (AArch64, `diskless` / `apkovl` mode) for the **Te
 | **Wi-Fi** | AIC8800D80 (`wlan0`) | ✅ Working | Vendor modules loaded from `/dev/sda20` |
 | **USB-C Port** | `xhci2` + HUSB311 Type-C Controller | ✅ Working | Configured in **USB 3.0 Host** mode (supports hubs, keyboards, mice) |
 | **Battery / PMIC** | AXP8191 + AXP515 | ✅ Working | Charging & battery level telemetry exposed in `/sys/class/power_supply/` |
-| **Touchscreen** | FocalTech FT8201P (SPI) | 🚧 WIP | Out-of-tree `focaltech_tp.ko` requires full kernel `Module.symvers` build |
 | **Cameras** | OmniVision `OV13B10` (Rear) + `GC6153` (Front) | 🚧 WIP | `sunxi-vin` ISP framework verified (`/dev/media0`); sensor modules (`CONFIG_SENSOR_OV13B10`, `CONFIG_SENSOR_GC6153`) need to be enabled in kernel config |
 | **Bluetooth** | AIC8800D80 (UART / BTLPM) | ❌ Not working | Not configured yet |
-
 
 ---
 
 ## 💾 Storage & Partition Layout (`/dev/sda`)
 
-Alpine runs in `diskless` mode from RAM while storing persistent overlays (`lbu`), GPU/Wi-Fi modules & firmware, and an offline `apks/` cache on the repurposed `super` partition:
+Alpine runs in `diskless` mode from RAM while storing persistent overlays (`lbu`), GPU/Touch/Wi-Fi modules & firmware, and an offline `apks/` cache on the repurposed `super` partition:
 
 | Partition | Device | Role in Alpine Linux |
 | :--- | :--- | :--- |
@@ -50,7 +49,7 @@ Alpine runs in `diskless` mode from RAM while storing persistent overlays (`lbu`
 1. Unlocked bootloader on your Teclast T60AI.
 2. Working `adb` and `fastboot` tools on your PC.
 3. Full backup of your stock partitions (`boot_a`, `vendor_boot_a`, `super`, `vbmeta_a`).
-4. **USB-C hub/adapter + USB keyboard** (required until the SPI touchscreen driver is added).
+4. *(Optional)* USB-C hub/adapter + USB keyboard for local console access (OpenSSH server is active on boot, and the SPI touchscreen initializes automatically).
 
 ### Step-by-Step Flashing
 
@@ -103,3 +102,4 @@ This project is provided **as-is** without any warranty. Flashing custom images 
 
 ## Credits
 Скрипты автоматизации и структура репозитория подготовлены при содействии ИИ-ассистента Google.
+
